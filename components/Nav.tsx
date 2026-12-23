@@ -1,39 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
 
-const NAV_LINKS = [
-  { href: "/resume", label: "resume" },
+const pages = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "Resume", href: "/resume" },
 ];
 
 export default function Nav() {
-  const pathname = usePathname();
+  const path = usePathname();
+  const router = useRouter();
+  const section = path.startsWith("/collection/") ? "/work" : path;
+  const active = pages.findIndex((page) => page.href === section);
 
-  const isActive = (href: string) => pathname.startsWith(href);
+  useEffect(() => {
+    if (path !== "/") return;
+    const followOldLink = () => {
+      if (location.hash === "#projects" || location.hash === "#experience") {
+        router.replace(`/work${location.hash}`);
+      }
+    };
+    followOldLink();
+    window.addEventListener("hashchange", followOldLink);
+    return () => window.removeEventListener("hashchange", followOldLink);
+  }, [path, router]);
 
   return (
-    <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-8 md:py-10">
-      <Link
-        href="/"
-        className="font-display text-lg font-medium text-ink transition-opacity hover:opacity-70"
-      >
-        keanan.w
-      </Link>
-      <nav aria-label="Main" className="flex gap-6 md:gap-8">
-        {NAV_LINKS.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={isActive(href) ? "page" : undefined}
-            className={`font-display text-[15px] transition-colors hover:text-ink ${
-              isActive(href) ? "text-ink" : "text-ink-muted"
-            }`}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
-    </header>
+    <nav className="dock" aria-label="Main">
+      {active >= 0 && (
+        <span className="dock-current" aria-hidden="true" style={{ transform: `translateX(${active * 100}%)` }} />
+      )}
+      {pages.map(({ label, href }) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={path === href ? "page" : section === href ? "location" : undefined}
+          onNavigate={() => window.scrollTo({ top: 0, behavior: "instant" })}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
   );
 }

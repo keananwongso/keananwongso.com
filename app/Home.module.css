@@ -1,0 +1,27 @@
+.mobile {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .layout:global(.home) {
+    grid-template-rows: 0.75fr auto minmax(24px, 1fr) auto 0.8fr;
+  }
+
+  .layout :global(.intro) {
+    grid-row: 2;
+    text-align: center;
+  }
+
+  .mobile {
+    display: block;
+  }
+
+  .layout :global(.contacts) {
+    justify-content: center;
+    column-gap: 22px;
+  }
+
+  .layout :global(.landscape) {
+    grid-row: 4;
+  }
+}

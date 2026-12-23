@@ -12,20 +12,19 @@ or content changes.
 
 ## Design rules (don't re-litigate)
 
-- Neutral greyscale palette (`--paper #FAFAF8`, ink family) + ONE accent: peacock blue
-  `--accent #1C5D6E`, used only on links, the active filter tab, and text selection.
-  No gradient bloom, no second accent, no accent backgrounds. No dark mode.
-- Type: Shippori Mincho (serif headings/titles) + Hanken Grotesk (body/labels/UI), via
-  `next/font/google`. **Sentence case** for headings.
+- Use the neutral paper and ink palette with ocean teal (`--accent #00758A`).
+  Project covers may use their own colors. Use the light paper background.
+- Use Hanken Grotesk throughout the site.
+  Use sentence case for headings.
 - Tokens are CSS variables in `app/globals.css`, mirrored via `@theme inline`. **No
   hardcoded hex in components — reference tokens only.**
-- Centered single column, `max-w-3xl`.
+- Keep the responsive project grid, floating navigation and single-column articles.
 
 ## Content
 
 All editable content is in `lib/content.ts` (LINKS, CONTACT, INTRO, EXPERIENCE,
-PROJECTS, ABOUT, CV). Edit data there, not JSX. Placeholder images live under
-`public/projects/` and `public/about/`.
+LEADERSHIP, FEATURED_PROJECTS, SIDE_PROJECTS, RESUME). Edit data there. Product screenshots
+live under `public/projects/`.
 
 ## Commits
 

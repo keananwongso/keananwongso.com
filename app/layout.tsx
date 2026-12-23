@@ -1,47 +1,27 @@
-import type { Metadata, Viewport } from "next";
-import { Shippori_Mincho, Hanken_Grotesk } from "next/font/google";
+import type { Metadata } from "next";
+import { Hanken_Grotesk } from "next/font/google";
 import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import "./globals.css";
 
-const shippori = Shippori_Mincho({
-  variable: "--font-shippori",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
-});
+const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Keanan Wongso",
-    template: "%s — Keanan Wongso",
-  },
+  title: { default: "Keanan Wongso", template: "%s · Keanan Wongso" },
   description:
-    "Sophomore at UBC studying computer science. Vancouver × Jakarta.",
+    "Keanan Wongso’s projects and experience. Computer science at the University of British Columbia, Vancouver.",
 };
 
-export const viewport: Viewport = {
-  themeColor: "#FAFAF8",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${shippori.variable} ${hanken.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
-        <Nav />
-        <main className="mx-auto w-full max-w-3xl flex-1 px-6">{children}</main>
-        <Footer />
+    <html lang="en" data-scroll-behavior="smooth" className={hanken.variable}>
+      <body id="top">
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <div className="page-frame">
+          <Nav />
+          <main id="content">{children}</main>
+        </div>
       </body>
     </html>
   );
